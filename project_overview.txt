@@ -1,0 +1,72 @@
+=============================================================
+AI-BASED PREDICTIVE MAINTENANCE SYSTEM - PROJECT OVERVIEW
+=============================================================
+
+1. WHAT IS THIS PROJECT?
+-------------------------------------------------------------
+The AI-Based Predictive Maintenance System is an end-to-end data science, machine learning, and data engineering project. In industrial and manufacturing settings, machines constantly generate operational sensor data. The goal of this system is to analyze that data to predict machine failures before they happen. 
+
+Instead of waiting for a machine to break (Reactive Maintenance) or doing maintenance on a strict calendar schedule (Preventive Maintenance), this system acts as an early warning mechanism (Predictive Maintenance). By predicting exactly when a machine is likely to fail, factories can schedule repairs efficiently, reduce downtime, save money, and improve worker safety.
+
+
+2. HOW IT WORKS?
+-------------------------------------------------------------
+Step A: Data Collection
+The system relies on industrial sensor readings, specifically:
+- Air Temperature [K]
+- Process Temperature [K]
+- Rotational Speed [rpm]
+- Torque [Nm]
+- Tool Wear [min]
+
+Step B: Data Preprocessing (preprocess.py)
+Raw sensor data is rarely perfect. The system automatically cleans the data by:
+- Dropping irrelevant identifiers.
+- Removing statistical outliers using the Interquartile Range (IQR) method.
+- Creating new calculated features, such as 'Temperature Difference' (Process Temp - Air Temp) and 'Power' (RPM * Torque).
+- Scaling numerical values and encoding categorical text so the algorithms can understand them.
+
+Step C: Machine Learning Training (train_model.py)
+The system trains several different artificial intelligence algorithms simultaneously:
+- Logistic Regression
+- Decision Tree
+- Random Forest
+- Gradient Boosting
+It evaluates them all against test data, generates visual Confusion Matrix charts, and automatically saves the highest-performing model to the hard drive. 
+
+Step D: Deep Learning & Big Data
+The project also integrates a TensorFlow/Keras Neural Network pipeline for complex pattern recognition, as well as a PySpark pipeline (pyspark_pipeline.py) demonstrating how this data could be handled if the dataset grew to terabytes in size.
+
+Step E: User Interface & Web Dashboard (app.py)
+A Streamlit web application allows human operators to interact with the AI. 
+- Real-Time Prediction: An operator types in current sensor readings and gets an immediate "Failure Probability" score with maintenance recommendations (Healthy, Warning, or Critical).
+- Batch Processing: An engineer can upload a CSV file containing thousands of machine logs. The system processes them all instantly, flags the failing machines, generates distribution charts, and outputs a downloadable CSV report.
+
+Step F: Power BI Integration
+The batch-processed results can be loaded into Power BI to create high-level management dashboards showcasing KPI metrics, machine health overviews, and failure trends.
+
+
+3. TECHNOLOGIES USED
+-------------------------------------------------------------
+* Programming Language: Python
+* Data Manipulation & Analysis: Pandas, NumPy
+* Machine Learning Frameworks: Scikit-learn, Gradient Boosting
+* Deep Learning: TensorFlow, Keras
+* Big Data Processing: PySpark (Spark MLlib)
+* Data Visualization: Matplotlib, Seaborn
+* Web Application UI: Streamlit
+* Model Serialization / Saving: Joblib
+* Business Intelligence: Power BI
+
+
+4. PROJECT STRUCTURE & KEY FILES
+-------------------------------------------------------------
+- /dataset/generate_data.py : Generates the industrial dataset.
+- preprocess.py : The module that handles all data cleaning and feature engineering.
+- train_model.py : The pipeline that trains models, generates graphs, and saves the best AI.
+- app.py : The interactive Streamlit web dashboard.
+- pyspark_pipeline.py : Demonstrates Big Data engineering using Apache Spark.
+- predictive_maintenance.ipynb : Jupyter notebook for Exploratory Data Analysis (EDA).
+- /powerbi/PowerBI_Instructions.md : Instructions on how to build the BI dashboard.
+- /models/ : Where the trained AI models and scalers are saved.
+- /screenshots/ : Auto-generated evaluation charts.
